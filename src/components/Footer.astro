@@ -1,5 +1,5 @@
 ---
-import { Mail, MapPin, Phone } from "lucide";
+import { Instagram, Mail, MapPin, Phone } from "lucide";
 import LucideIcon from "@/components/LucideIcon.astro";
 import { NAV, SITE, url, sectionHref } from "../lib/site";
 const year = new Date().getFullYear();
@@ -36,6 +36,17 @@ const year = new Date().getFullYear();
           <li class="flex gap-3">
             <LucideIcon icon={Mail} class="h-4 w-4 mt-0.5 shrink-0" />
             <a href={`mailto:${SITE.email}`} class="hover:text-mist transition-colors break-all">{SITE.email}</a>
+          </li>
+          <li class="flex gap-3">
+            <LucideIcon icon={Instagram} class="h-4 w-4 mt-0.5 shrink-0" />
+            <a
+              href={SITE.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-mist transition-colors"
+            >
+              {SITE.instagramHandle}
+            </a>
           </li>
         </ul>
       </div>

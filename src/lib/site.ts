@@ -8,6 +8,8 @@ export const SITE = {
   phoneHref: "tel:+13607932611",
   location: "Gold Bar, Washington · 45 minutes from Seattle",
   email: "Skylandranch2611@gmail.com",
+  instagram: "https://www.instagram.com/skylandranch/",
+  instagramHandle: "@skylandranch",
   established: 1986,
   acres: 140,
   youtubeId: "13ERTGWCvH4",
