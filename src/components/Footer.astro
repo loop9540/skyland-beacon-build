@@ -1,5 +1,5 @@
 ---
-import { Mail, MapPin, Phone } from "lucide";
+import { FileText, Mail, MapPin, Phone } from "lucide";
 import LucideIcon from "@/components/LucideIcon.astro";
 import { INSTAGRAM_ICON, NAV, SITE, url, sectionHref } from "../lib/site";
 const year = new Date().getFullYear();
@@ -46,6 +46,12 @@ const year = new Date().getFullYear();
               class="hover:text-mist transition-colors"
             >
               {SITE.instagramHandle}
+            </a>
+          </li>
+          <li class="flex gap-3">
+            <LucideIcon icon={FileText} class="h-4 w-4 mt-0.5 shrink-0" />
+            <a href={url(SITE.brochurePath)} class="hover:text-mist transition-colors">
+              Download our brochure (PDF)
             </a>
           </li>
         </ul>

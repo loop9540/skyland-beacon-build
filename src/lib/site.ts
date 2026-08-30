@@ -10,6 +10,7 @@ export const SITE = {
   email: "Skylandranch2611@gmail.com",
   instagram: "https://www.instagram.com/skylandranch/",
   instagramHandle: "@skylandranch",
+  brochurePath: "/Skyland-Ranch-Brochure-2026.pdf",
   established: 1986,
   acres: 140,
   youtubeId: "13ERTGWCvH4",

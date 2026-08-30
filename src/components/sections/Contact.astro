@@ -1,5 +1,5 @@
 ---
-import { Clock, Mail, MapPin, Phone } from "lucide";
+import { Clock, FileText, Mail, MapPin, Phone } from "lucide";
 import LucideIcon from "@/components/LucideIcon.astro";
 import { INSTAGRAM_ICON, SITE, url } from "../../lib/site";
 
@@ -9,6 +9,7 @@ const rows = [
   { icon: INSTAGRAM_ICON, label: "Instagram", value: SITE.instagramHandle, href: SITE.instagram },
   { icon: MapPin, label: "Location", value: SITE.location, href: null },
   { icon: Clock, label: "Hours", value: "Calls answered daily", href: null },
+  { icon: FileText, label: "Brochure", value: "Download the 2026 brochure (PDF)", href: url(SITE.brochurePath) },
 ];
 ---
 
