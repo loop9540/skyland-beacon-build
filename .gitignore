@@ -24,3 +24,7 @@ dist
 .DS_Store
 *.sw?
 *.local
+
+# Local-only: Vercel link metadata and photo originals
+.vercel
+Photos_for_pdf/
