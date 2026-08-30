@@ -1,12 +1,12 @@
 ---
-import { Clock, Instagram, Mail, MapPin, Phone } from "lucide";
+import { Clock, Mail, MapPin, Phone } from "lucide";
 import LucideIcon from "@/components/LucideIcon.astro";
-import { SITE, url } from "../../lib/site";
+import { INSTAGRAM_ICON, SITE, url } from "../../lib/site";
 
 const rows = [
   { icon: Phone, label: "Phone", value: SITE.phone, href: SITE.phoneHref },
   { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: Instagram, label: "Instagram", value: SITE.instagramHandle, href: SITE.instagram },
+  { icon: INSTAGRAM_ICON, label: "Instagram", value: SITE.instagramHandle, href: SITE.instagram },
   { icon: MapPin, label: "Location", value: SITE.location, href: null },
   { icon: Clock, label: "Hours", value: "Calls answered daily", href: null },
 ];
