@@ -6,7 +6,7 @@ import { INSTAGRAM_ICON, SITE, url } from "../../lib/site";
 const rows = [
   { icon: Phone, label: "Phone", value: SITE.phone, href: SITE.phoneHref },
   { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
-  { icon: INSTAGRAM_ICON, label: "Instagram", value: SITE.instagramHandle, href: SITE.instagram },
+  { icon: INSTAGRAM_ICON, label: "Instagram", value: SITE.instagramHandle, href: SITE.instagram, external: true },
   { icon: MapPin, label: "Location", value: SITE.location, href: null },
   { icon: Clock, label: "Hours", value: "Calls answered daily", href: null },
   { icon: FileText, label: "Brochure", value: "Download the 2026 brochure (PDF)", href: url(SITE.brochurePath) },
@@ -71,7 +71,12 @@ const rows = [
                 return (
                   <li>
                     {r.href ? (
-                      <a href={r.href} class="block hover:opacity-80 transition-opacity">
+                      <a
+                        href={r.href}
+                        target={"external" in r && r.external ? "_blank" : undefined}
+                        rel={"external" in r && r.external ? "noopener noreferrer" : undefined}
+                        class="block hover:opacity-80 transition-opacity"
+                      >
                         {inner}
                       </a>
                     ) : (
