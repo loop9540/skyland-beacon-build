@@ -16,6 +16,7 @@ onReady(() => {
   initMobileMenu();
   initScrollSpy();
   initVideoLightbox();
+  initPhotoLightbox();
 });
 
 /* Skip link: move keyboard focus to the main landmark after the anchor jump. */
@@ -236,4 +237,113 @@ function initVideoLightbox() {
   );
   closeEls.forEach((el) => el.addEventListener("click", close));
   modal.addEventListener("keydown", trapFocus);
+}
+
+/* Photo lightbox: click a gallery photo ([data-photo-open]) to expand it.
+   Arrow keys / buttons move between photos, Escape closes. */
+function initPhotoLightbox() {
+  const modal = document.getElementById("photo-modal");
+  const triggers = Array.from(document.querySelectorAll<HTMLElement>("[data-photo-open]"));
+  if (!modal || !triggers.length) return;
+
+  const photo = modal.querySelector<HTMLImageElement>("[data-photo]");
+  const caption = modal.querySelector<HTMLElement>("[data-photo-caption]");
+  const closeEls = modal.querySelectorAll("[data-close]");
+  const prevBtn = modal.querySelector<HTMLButtonElement>("[data-prev]");
+  const nextBtn = modal.querySelector<HTMLButtonElement>("[data-next]");
+  let index = 0;
+  let activeTrigger: HTMLElement | null = null;
+
+  const focusableSelector = "button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])";
+  const getFocusable = () =>
+    Array.from(modal.querySelectorAll<HTMLElement>(focusableSelector)).filter(
+      (el) => !el.hidden && el.offsetParent !== null,
+    );
+
+  /* The thumbnails already carry a responsive srcset; reuse its largest
+     candidate for the expanded view instead of generating extra assets. */
+  const largestSrc = (img: HTMLImageElement) => {
+    let best = img.currentSrc || img.src;
+    let bestWidth = 0;
+    for (const candidate of (img.srcset || "").split(",")) {
+      const [src, descriptor] = candidate.trim().split(/\s+/);
+      const width = descriptor?.endsWith("w") ? parseInt(descriptor, 10) : 0;
+      if (src && width > bestWidth) {
+        bestWidth = width;
+        best = src;
+      }
+    }
+    return best;
+  };
+
+  const show = (i: number) => {
+    index = (i + triggers.length) % triggers.length;
+    const img = triggers[index].querySelector("img");
+    if (!img || !photo) return;
+    photo.src = largestSrc(img);
+    photo.alt = img.alt;
+    if (caption) caption.textContent = `${img.alt} — ${index + 1} of ${triggers.length}`;
+  };
+
+  const open = (i: number, trigger: HTMLElement) => {
+    activeTrigger = trigger;
+    show(i);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    (nextBtn || modal).focus();
+  };
+
+  const close = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (photo) photo.removeAttribute("src");
+    const trigger = activeTrigger;
+    activeTrigger = null;
+    if (trigger?.isConnected) trigger.focus();
+  };
+
+  const onKeydown = (e: KeyboardEvent) => {
+    if (modal.hidden) return;
+
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      show(index + 1);
+      return;
+    }
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      show(index - 1);
+      return;
+    }
+
+    if (e.key !== "Tab") return;
+    const focusable = getFocusable();
+    if (!focusable.length) {
+      e.preventDefault();
+      modal.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || !modal.contains(active))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  triggers.forEach((btn, i) => btn.addEventListener("click", () => open(i, btn)));
+  prevBtn?.addEventListener("click", () => show(index - 1));
+  nextBtn?.addEventListener("click", () => show(index + 1));
+  closeEls.forEach((el) => el.addEventListener("click", close));
+  modal.addEventListener("keydown", onKeydown);
 }

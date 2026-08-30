@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import PageHeader from "../PageHeader.astro";
-import { Bed, Flame, Home, Trees } from "lucide";
+import { Bed, ChevronLeft, ChevronRight, Flame, Home, Trees, X } from "lucide";
 import LucideIcon from "@/components/LucideIcon.astro";
 import img5074 from "../../assets/housing-5074.jpg";
 import img5085 from "../../assets/housing-5085.jpg";
@@ -129,15 +129,22 @@ const GALLERY = [
         GALLERY.map((g, i) => (
           <div class={`reveal ${g.cls}`} style={`--reveal-delay:${i * 90}ms`}>
             <figure class="group relative h-full w-full overflow-hidden rounded-2xl shadow-soft">
-              <Image
-                src={g.img}
-                alt={g.alt}
-                loading="lazy"
-                class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-                widths={[600, 900, 1280]}
-                sizes="(min-width: 768px) 60vw, 100vw"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-forest/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <button
+                type="button"
+                data-photo-open
+                aria-label={`Expand photo: ${g.alt}`}
+                class="block h-full w-full cursor-zoom-in"
+              >
+                <Image
+                  src={g.img}
+                  alt={g.alt}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                  widths={[600, 900, 1280]}
+                  sizes="(min-width: 768px) 60vw, 100vw"
+                />
+              </button>
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </figure>
           </div>
         ))
@@ -145,3 +152,49 @@ const GALLERY = [
     </div>
   </div>
 </section>
+
+<!-- Photo lightbox: shared viewer for the gallery above (image swapped on open). -->
+<div
+  id="photo-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Photo viewer"
+  tabindex="-1"
+  class="fixed inset-0 z-[100] flex items-center justify-center bg-forest/95 backdrop-blur-sm p-4 md:p-8"
+  hidden
+>
+  <div class="absolute inset-0" data-close aria-hidden="true"></div>
+  <div class="relative z-10 flex w-full max-w-6xl flex-col items-center">
+    <button
+      type="button"
+      data-close
+      aria-label="Close photo"
+      class="absolute -top-2 right-0 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-mist/10 border border-mist/30 text-mist hover:bg-mist/20 transition-colors md:-top-4"
+    >
+      <LucideIcon icon={X} class="h-5 w-5" />
+    </button>
+    <img
+      data-photo
+      src=""
+      alt=""
+      class="max-h-[76vh] w-auto max-w-full rounded-2xl object-contain shadow-lift"
+    />
+    <p data-photo-caption class="mt-4 max-w-2xl text-center text-sm text-mist/85"></p>
+    <button
+      type="button"
+      data-prev
+      aria-label="Previous photo"
+      class="absolute left-0 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-mist/10 border border-mist/30 text-mist hover:bg-mist/20 transition-colors md:-left-4"
+    >
+      <LucideIcon icon={ChevronLeft} class="h-5 w-5" />
+    </button>
+    <button
+      type="button"
+      data-next
+      aria-label="Next photo"
+      class="absolute right-0 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-mist/10 border border-mist/30 text-mist hover:bg-mist/20 transition-colors md:-right-4"
+    >
+      <LucideIcon icon={ChevronRight} class="h-5 w-5" />
+    </button>
+  </div>
+</div>
